@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <style>
+    nav ul li a {
+      text-decoration: none;
+      color: white; 
+      padding: 10px 15px;
+      border-radius: 5px;
+      transition: background-color 0.3s;
+    }
+  
+  </style>
+  
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My fav characters TWD!</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <h1>My fav characters TWD!</h1>
+  <div class="container">
+    <div id="painel-lateral" class="painel">
+      <span id="fechar-painel">×</span>
+      <img id="painel-foto" src="" alt="">
+      <h2 id="painel-nome"></h2>
+      <p id="painel-frase"></p>
+    </div>
+    <div class="card">
+      <img src="https://i.pinimg.com/736x/f9/4c/a7/f94ca724dcaef9e0d39c5bb1cd9277b9.jpg" alt="Daryl Dixon" />
+      <p>Daryl Dixon</p>
+    </div>
+    <div class="card">
+      <img src="https://i.pinimg.com/736x/48/44/ab/4844ab5e252b111a4874d32bba65b546.jpg" alt="Negan Smith" />
+      <p>Negan Smith</p>
+    </div>
+    <div class="card">
+      <img src="https://i.pinimg.com/736x/92/b2/3a/92b23ae91d855b4ec90b22e78272e9db.jpg" alt="Maggie Greene" />
+      <p>Maggie Greene</p>
+    </div>
+    <div class="card">
+        <img src="https://i.pinimg.com/736x/0a/57/92/0a5792967d5092f0d1f6f16e2eff25bd.jpg" alt="Rick Grimes" />
+      <p>Rick Grimes</p>
+    </div>
+    <div class="card">
+      <img src="https://i.pinimg.com/736x/74/bf/f8/74bff8f602dbaafef939fa4f4f2a17f5.jpg" alt="Carol Peletier" />
+      <p>Carol Peletier</p>
+    </div>
+    <div class="card">
+        <img src="https://i.pinimg.com/736x/1f/aa/56/1faa5631c18665b4ee379a88d9e6eddc.jpg" alt="Carl Grimes" />
+      <p>Carl Grimes</p>
+    </div>
+    <div class="card">
+      <img src="https://i.pinimg.com/736x/ed/e6/f7/ede6f7a48ba3713a821fa4e0ec164485.jpg" alt="Aaron" />
+      <p>Aaron</p>
+    </div>
+    <div class="card">
+        <img src="https://i.pinimg.com/736x/ff/66/ec/ff66ecfe17aaa5cdba837a94a7ffc0ab.jpg" alt="Morgan Jones" />
+      <p>Morgan Jones</p>
+    </div>
+    <div class="card">
+      <img src="https://i.pinimg.com/736x/9b/1c/86/9b1c8670a5c1554ecc115ba65ccc3b7d.jpg" alt="Paul Rovia" />
+      <p>Paul Rovia</p>
+    </div>
+    <div class="card">
+      <img src="https://i.pinimg.com/736x/cf/f6/c3/cff6c3b1d3b1191952c0c6bbff62d6e4.jpg" alt="Hershel Greene" />
+      <p>Hershel Greene</p>
+    </div>
+    <nav class="navegacao-paginas">
+      <ul>
+        <li><a href="pagina2.html">Ir para Página 2</a></li>
+        <li><a href="pagina3.html">Ir para Página 3</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div id="frases-popup" class="frases">
+    <span id="fechar-popup">X</span>
+    <p id="conteudo-frase"></p>
+  </div>
+  <script>
+    const imagensPainel = {
+  'Daryl Dixon': 'https://i.pinimg.com/736x/8e/15/80/8e1580279e08db8307993ee52c72a5de.jpg',
+  'Negan Smith': 'https://i.pinimg.com/736x/3b/c0/8b/3bc08bbdf2bdb37fce04a92822fbf4a0.jpg',
+  'Maggie Greene': 'https://i.pinimg.com/736x/88/5e/29/885e29e64f540cda3a180dd5abfe3d4c.jpg',
+  'Rick Grimes': 'https://i.pinimg.com/736x/0e/74/70/0e7470c0a815f3e1be9c2222622a2f7a.jpg',
+  'Carol Peletier': 'https://i.pinimg.com/736x/94/93/ad/9493ad2f177ad9e743f92d3f0c64ffb5.jpg',
+  'Carl Grimes': 'https://i.pinimg.com/736x/db/af/58/dbaf5876a0ca344c1e4a83fb9650ef42.jpg',
+  'Aaron': 'https://i.pinimg.com/736x/3d/02/7c/3d027cec1cc5a4abc3d5c76a7d21a9f7.jpg',
+  'Morgan Jones': 'https://i.pinimg.com/736x/14/22/ea/1422ea7f0445bf3ae1872a0e1862664e.jpg',
+  'Paul Rovia': 'https://i.pinimg.com/736x/db/5e/7c/db5e7c878ae4320f70ff3ad3d3bc3935.jpg',
+  'Hershel Greene': 'https://i.pinimg.com/736x/a0/25/fc/a025fc98e9653f490f9710314e21863e.jpg',
+};
+
+    const frases = {
+      'Daryl Dixon' : '"I know who it was. Don’t matter. Not one little bit."', 
+      'Negan Smith' : '"Not making a decision is a big decision."',
+      'Maggie Greene' : '"This is our home now. So you’ll learn to start to call me by my name. Not Marsha, not dear, not honey. Maggie. Maggie Rhee."',
+      'Rick Grimes' : '"We tell ourselves that we are the walking dead."',
+      'Carol Peletier' : '"Look at the flowers."',
+      'Carl Grimes' : '"I thought growing up was about getting a job and maybe a family, being an adult. But growing up is making yourself and the people you love safe."',
+      'Aaron' : '"The more afraid they get, the more stupid they get. Fear shrinks the brain."',
+      'Morgan Jones' : '"They might not seem like much one at a time, but when they are in a group all riled up and hungry, man, you watch your ass."',
+      'Paul Rovia' : '"I was wrong. You are good people. And this is a good place."',
+      'Hershel Greene' : '"Every moment now you don’t have a choice. The only thing you can choose is what you are risking it for."',
+    };
+
+    const cards = document.querySelectorAll('.card');
+const painel = document.getElementById('painel-lateral');
+const fecharPainel = document.getElementById('fechar-painel');
+const painelFoto = document.getElementById('painel-foto');
+const painelNome = document.getElementById('painel-nome');
+const painelFrase = document.getElementById('painel-frase');
+
+let nomeAtual = null;
+
+const historias = {
+  'Daryl Dixon': 'Daryl é um homem marcado por um passado sombrio e uma relação tensa com seu irmão, Merle. Inicialmente fechado e arredio, ele carrega consigo uma aura de mistério, mas logo se revela alguém com uma força interior impressionante. Com habilidades excepcionais de sobrevivência e uma lealdade inabalável, Daryl se transforma de um solitário desconfiado em uma figura central, alguém que enfrenta seus próprios demônios enquanto protege os outros. Sua jornada é uma de redenção pessoal, onde ele aprende a confiar nos outros e, ao mesmo tempo, encontra um novo propósito em um mundo desolado.',
+  'Negan Smith': 'Inicialmente visto como um vilão implacável, Negan tem uma grande jornada de redenção, especialmente após ser preso e forçado a refletir sobre suas ações. Com o tempo, ele se torna um aliado inesperado, mostrando que há mais complexidade em sua personalidade do que parecia à primeira vista. Sua história explora temas de poder, arrependimento e transformação, tornando-o um dos personagens mais fascinantes da série. Ainda que sua chegada tenha sido marcada por violência e crueldade, com atitudes que deixaram cicatrizes profundas nos protagonistas, Negan surpreende ao demonstrar senso de justiça, capacidade de empatia e até um humor sarcástico que contrasta com sua antiga imagem. Sua evolução não apaga o passado, mas mostra que até mesmo alguém consumido pelo poder pode mudar quando confrontado com suas próprias ruínas.',
+  'Maggie Greene': 'Desde sua primeira aparição, Maggie se mostra uma jovem forte e determinada que passa por uma das evoluções mais marcantes da série. Ao longo do tempo, ela enfrenta perdas devastadoras, incluindo a morte brutal de seu marido, o que a transforma profundamente. Sua dor se torna combustível para sua liderança, e Maggie emerge como uma figura resiliente, estratégica e inspiradora. Sua trajetória é marcada pela coragem de continuar lutando mesmo diante da dor, pela firmeza em defender quem ama e pela constante luta entre justiça e vingança. Com um senso de moral firme e um coração ferido, ela carrega consigo a responsabilidade de honrar o passado enquanto constrói um futuro mais justo para os que permanecem.',
+  'Rick Grimes': 'Rick Grimes é um ex-policial que, ao acordar em um mundo devastado, assume a difícil missão de proteger aqueles que ama em meio ao caos. Inicialmente guiado por um forte senso de justiça e humanidade, ele aos poucos é transformado pelas duras escolhas que precisa fazer para sobreviver. Sua trajetória é marcada por perdas, conflitos internos e decisões que testam constantemente seus valores. De líder idealista a guerreiro implacável, Rick enfrenta o peso da liderança e a linha tênue entre civilização e selvageria. Mesmo endurecido, nunca deixa de buscar um propósito maior, sendo movido pelo amor à sua família e pela esperança de reconstruir um mundo melhor, custe o que custar.',
+  'Carol Peletier': 'A perda de sua filha é um dos momentos mais marcantes e devastadores na trajetória de Carol. Inicialmente, ela mantém a esperança de reencontrá-la, buscando incansavelmente por respostas. No entanto, quando Sophia é encontrada transformada em zumbi, o choque é profundo e destruidor. Essa dor a quebra por dentro, mas também se torna um ponto de virada crucial em sua história. A partir desse momento, Carol começa a abandonar a fragilidade do passado e a construir uma nova versão de si mesma — mais forte, mais dura, e disposta a fazer o que for necessário para proteger quem ama. A perda de sua filha nunca deixa de assombrá-la, mas é também o catalisador de sua transformação em uma das personagens mais resilientes e complexas da série.',
+  'Carl Grimes': 'Carl Grimes começa sua jornada como uma criança assustada em um mundo colapsado, mas cresce rapidamente diante da brutalidade que o cerca. Filho de Rick, ele carrega o peso de viver sob constante ameaça, perdendo sua inocência cedo demais. Ao longo da série, Carl evolui de forma impressionante: de garoto impulsivo e inseguro para um jovem corajoso, compassivo e com uma visão de mundo mais esperançosa que a do próprio pai. Seu amadurecimento é marcado por dilemas morais, pela dor das perdas e por uma crescente compreensão do que significa manter a humanidade mesmo em tempos sombrios. Sua morte trágica se torna um ponto de virada, deixando um legado de esperança e mudança que influencia profundamente os rumos de todos ao seu redor.',
+  'Aaron': 'Aaé um dos personagens mais complexos da série, com uma jornada marcada por extremos de violência e pacifismo. Inicialmente, Morgan é um homem traumatizado pela morte de sua família, levando-o a adotar uma filosofia de não-matar, buscando a paz interior, mesmo em um mundo caótico e brutal. No entanto, ao longo do tempo, a realidade cruel o empurra de volta à violência, e ele se torna um combatente implacável, consumido pela raiva e pela dor. Sua luta interna entre a violência e a busca por redenção é central em sua trajetória. Morgan tenta encontrar um equilíbrio entre proteger os outros e manter sua integridade, mas suas perdas e o impacto do mundo ao seu redor constantemente o desafiam. Sua história é um reflexo de como a dor pode transformar uma pessoa, mas também de como a luta por humanidade e paz nunca é simples em um mundo destruído.ron é apresentado como um homem idealista, acreditando firmemente na possibilidade de reconstruir uma sociedade baseada na confiança, cooperação e esperança. Com o coração voltado para o diálogo e a integração entre comunidades, ele tenta enxergar o melhor nas pessoas mesmo em tempos de desconfiança e medo. No entanto, as perdas e traições que sofre ao longo do caminho o forçam a encarar a dureza da nova realidade. Aos poucos, Aaron se torna mais pragmático e endurecido, sem perder totalmente seus princípios, mas aprendendo que sobreviver exige equilíbrio entre compaixão e firmeza. Sua trajetória reflete a dor de amadurecer num mundo brutal, onde sonhos precisam ser moldados pela experiência.',
+  'Morgan Jones': 'Morgan Morgan Jones é um dos personagens mais complexos da série, com uma jornada marcada por extremos de violência e pacifismo. Inicialmente, Morgan é um homem traumatizado pela morte de sua família, levando-o a adotar uma filosofia de não-matar, buscando a paz interior, mesmo em um mundo caótico e brutal. No entanto, ao longo do tempo, a realidade cruel o empurra de volta à violência, e ele se torna um combatente implacável, consumido pela raiva e pela dor. Sua luta interna entre a violência e a busca por redenção é central em sua trajetória. Morgan tenta encontrar um equilíbrio entre proteger os outros e manter sua integridade, mas suas perdas e o impacto do mundo ao seu redor constantemente o desafiam. Sua história é um reflexo de como a dor pode transformar uma pessoa, mas também de como a luta por humanidade e paz nunca é simples em um mundo destruído.',
+  'Paul Rovia': 'Mais conhecido como Jesus, Paul Rovia é introduzido como um personagem ágil, inteligente e cheio de recursos, com uma personalidade calma e um senso aguçado de justiça. Observador e habilidoso tanto no combate quanto na diplomacia, ele rapidamente se destaca por sua capacidade de enxergar além dos conflitos imediatos e buscar soluções mais humanas e cooperativas. Apesar de viver em um mundo dominado pela violência, Jesus mantém firme seus valores, acreditando que a força não precisa estar dissociada da compaixão. Seu papel como ponte entre comunidades e sua disposição em arriscar-se pelo bem maior fazem dele uma figura admirável, cuja influência vai além da luta física — ele representa a esperança de que ainda é possível preservar princípios em meio ao caos.',
+  'Hershel Greene': 'Hershel Greene é um personagem que representa a sabedoria, a moralidade e a humanidade em um mundo desolado. Veterano da vida rural e com uma visão firme sobre o valor da vida humana, ele constantemente desafia as atitudes mais pragmáticas e violentas dos outros, acreditando que, mesmo em tempos de apocalipse, é possível preservar princípios éticos. A perda de sua fazenda e a morte de pessoas próximas a ele, incluindo sua própria filha, testam seus valores, mas Hershel nunca perde sua capacidade de oferecer conselhos sábios e de agir com compaixão. Sua trajetória é uma luta constante entre manter sua fé e humanidade e a necessidade de se adaptar a um mundo implacável. Sua morte é um marco trágico, mas seu legado de esperança e moralidade continua a inspirar aqueles que o conheceram, sendo uma figura que, apesar das dificuldades, acreditava na possibilidade de redenção.',
+};
+
+cards.forEach(card => {
+  card.addEventListener('click', () => {
+    const nome = card.querySelector('p').textContent;
+
+    if (painel.classList.contains('ativo') && nome === nomeAtual) {
+      painel.classList.remove('ativo');
+      nomeAtual = null;
+      return;
+    }
+
+    const imagemPainel = imagensPainel[nome];
+
+    painelNome.textContent = nome;
+    painelFoto.src = imagemPainel || card.querySelector('img').src;
+    painelFrase.textContent = frases[nome] || 'Frase não encontrada.';
+
+const botaoAntigo = document.getElementById('botao-historia');
+const historiaAntiga = document.getElementById('painel-historia');
+if (botaoAntigo) botaoAntigo.remove();
+if (historiaAntiga) historiaAntiga.remove();
+
+const botaoHistoria = document.createElement('button');
+botaoHistoria.id = 'botao-historia';
+botaoHistoria.textContent = 'Ir para a história';
+painel.appendChild(botaoHistoria);
+
+let paragrafoHistoria = document.getElementById('painel-historia');
+if (!paragrafoHistoria) {
+  paragrafoHistoria = document.createElement('p');
+  paragrafoHistoria.id = 'painel-historia';
+  paragrafoHistoria.style.marginTop = '1rem';
+  painel.appendChild(paragrafoHistoria);
+}
+
+botaoHistoria.addEventListener('click', () => {
+  botaoHistoria.classList.remove('button-click');
+  void botaoHistoria.offsetWidth;
+  botaoHistoria.classList.add('button-click');
+  if (paragrafoHistoria.style.display === 'none' || paragrafoHistoria.textContent === '') {
+    paragrafoHistoria.textContent = historias[nomeAtual];
+    paragrafoHistoria.style.display = 'block';
+    paragrafoHistoria.classList.remove('fade-out');
+    void paragrafoHistoria.offsetWidth;
+    paragrafoHistoria.classList.add('fade-in');
+  } else {
+    paragrafoHistoria.classList.remove('fade-in');
+    void paragrafoHistoria.offsetWidth;
+    paragrafoHistoria.classList.add('fade-out');
+    setTimeout(() => {
+      paragrafoHistoria.style.display = 'none';
+    }, 400);
+  }
+});
+
+
+
+    painel.classList.add('ativo');
+    nomeAtual = nome;
+  });
+});
+
+
+fecharPainel.addEventListener('click', () => {
+  painel.classList.remove('ativo');
+});
+</script>
+</body>
+</html>
